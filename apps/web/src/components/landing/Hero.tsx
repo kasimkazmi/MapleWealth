@@ -21,10 +21,7 @@ export function Hero() {
               then TFSA, then FHSA, then RRSP. Built for Canadians, not generic budgeting rules.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/signup" className="hd-btn px-6 py-3 text-xl">
-                Get Started Free
-              </Link>
-              <Link href="/login" className="hd-btn hd-btn--secondary px-6 py-3 text-xl">
+              <Link href="/login" className="hd-btn px-6 py-3 text-xl">
                 Log In
               </Link>
             </div>

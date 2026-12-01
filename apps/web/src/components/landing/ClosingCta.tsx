@@ -12,8 +12,8 @@ export function ClosingCta() {
         <p className="text-lg mb-8" style={{ opacity: 0.8 }}>
           Free to start. No credit card, no upsell.
         </p>
-        <Link href="/signup" className="hd-btn px-8 py-3 text-xl">
-          Get Started Free
+        <Link href="/login" className="hd-btn px-8 py-3 text-xl">
+          Log In
         </Link>
       </div>
     </section>
