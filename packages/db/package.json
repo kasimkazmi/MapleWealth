@@ -10,23 +10,18 @@
     "db:migrate": "dotenv -e ../../apps/web/.env -- prisma migrate dev",
     "db:seed:credit-cards": "ts-node prisma/seed-credit-cards.ts",
     "scrape:credit-cards": "ts-node scripts/scrape-credit-cards.ts",
-    "drizzle:generate": "drizzle-kit generate",
-    "drizzle:push": "drizzle-kit push",
-    "drizzle:studio": "drizzle-kit studio"
+    "db:deploy": "prisma migrate deploy"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.0.0",
-    "better-auth": "^1.6.23",
-    "drizzle-orm": "^0.45.2",
-    "postgres": "^3.4.9"
+    "better-auth": "^1.6.23"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
     "dotenv-cli": "^11.0.0",
-    "drizzle-kit": "^0.31.10",
     "prisma": "^6.0.0",
     "typescript": "^5.0.0"
   }
