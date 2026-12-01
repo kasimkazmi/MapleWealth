@@ -94,13 +94,6 @@ export default function LoginPage() {
           <p className="text-sm text-center" style={{ opacity: 0.7 }}>
             Signing in here will sign you out of any other active session on this account.
           </p>
-
-          <p className="text-sm text-center">
-            No account yet?{" "}
-            <a href="/signup" className="underline" style={{ color: "var(--accent-2)" }}>
-              Create one
-            </a>
-          </p>
         </form>
       </div>
     </div>

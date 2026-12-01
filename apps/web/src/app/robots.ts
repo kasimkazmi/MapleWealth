@@ -10,7 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         "/dashboard",
         "/credit-cards",
         "/login",
-        "/signup",
         "/forgot-password",
         "/reset-password",
       ],
