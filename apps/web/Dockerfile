@@ -6,7 +6,7 @@
 # Three-stage build:
 #   deps   — npm ci across the whole workspace (needed so @maplewealth/db resolves)
 #   build  — generate the Prisma client, then next build (emits .next/standalone)
-#   run    — node:22-alpine + node server.js, non-root, EXPOSE 3000
+#   run    — node:22-alpine: applies Prisma migrations, then node server.js, non-root, EXPOSE 3000
 #
 # Relies on next.config.ts setting `output: "standalone"`. Without
 # that, .next/standalone is missing and the runtime stage's COPY fails.
@@ -37,6 +37,8 @@ RUN npm run build -w @maplewealth/web
 FROM node:22-alpine
 
 WORKDIR /app
+# The Prisma CLI applies migrations on start; standalone output does not include it.
+RUN npm install -g prisma@6.19.3 && npm cache clean --force
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
@@ -49,6 +51,9 @@ COPY --from=build --chown=node:node /app/apps/web/.next/standalone ./
 COPY --from=build --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=node:node /app/apps/web/public ./apps/web/public
 
+COPY --from=build --chown=node:node /app/packages/db/prisma/schema.prisma ./prisma/schema.prisma
+COPY --from=build --chown=node:node /app/packages/db/prisma/migrations ./prisma/migrations
 USER node
 EXPOSE 3000
-CMD ["node", "apps/web/server.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s CMD node -e "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))"
+CMD ["sh", "-c", "prisma migrate deploy --schema prisma/schema.prisma && exec node apps/web/server.js"]

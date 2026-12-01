@@ -45,6 +45,8 @@ export const auth = betterAuth({
     database: {
       generateId: false, // let Postgres/Prisma's @default(uuid()) generate ids
     },
+    // The site is only reachable through the Cloudflare Tunnel, which sets this header.
+    ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
   },
   plugins: [dash()],
 });
